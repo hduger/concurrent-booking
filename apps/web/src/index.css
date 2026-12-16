@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+/* Add design tokens here, e.g.:
+@theme {
+  --color-seat-available: oklch(0.72 0.17 150);
+  --color-seat-held: oklch(0.8 0.16 85);
+  --color-seat-booked: oklch(0.45 0 0);
+}
+*/

@@ -1,0 +1,26 @@
+{
+  "name": "concurrent-booking",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w @booking/server\" \"npm run dev -w @booking/web\"",
+    "build": "npm run build -w @booking/server && npm run build -w @booking/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "redis:up": "docker compose up -d redis",
+    "redis:down": "docker compose down",
+    "redis:cli": "docker compose exec redis redis-cli"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.22.0"
+  }
+}
